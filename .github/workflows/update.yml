@@ -4,7 +4,12 @@ name: daily-update
 on:
   schedule:
     - cron: "0 21 * * *"   # UTC 21:00 = 日本時間 6:00
-  workflow_dispatch: {}      # 手動でも実行できる
+  workflow_dispatch:           # 手動でも実行できる
+    inputs:
+      collect:
+        description: 情報を集め直す（オフなら公開だけ）
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -31,6 +36,7 @@ jobs:
           key: collector-cache-${{ github.run_id }}
           restore-keys: collector-cache-
       - name: 情報を集める
+        if: github.event_name == 'schedule' || inputs.collect
         run: python collector/collect.py
       - name: データをコミット
         run: |

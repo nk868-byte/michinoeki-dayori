@@ -41,5 +41,5 @@ python collector/collect.py
 
 1. GitHub に新しいリポジトリを作って、このフォルダをアップロードする
 2. リポジトリの Settings → Pages → Source を「GitHub Actions」にする
-3. Actions タブで「daily-update」を一度手動で実行する
+3. Actions タブで「daily-update」を一度、「情報を集め直す」をオンにして手動で実行する
 4. 表示されたURLを家族にLINEやQRコードで共有する（以後、毎朝6時に自動更新）
