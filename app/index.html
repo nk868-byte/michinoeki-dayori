@@ -1,0 +1,912 @@
+<meta charset="utf-8">
+<title>北海道・東北 道の駅だより</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff6f99">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M6 22 24 8l18 14' fill='%23ff6f99' stroke='%23ff6f99' stroke-width='4' stroke-linejoin='round'/%3E%3Crect x='10' y='21' width='28' height='21' rx='6' fill='%23f1edf9'/%3E%3Ccircle cx='19' cy='30' r='2.2' fill='%233b3352'/%3E%3Ccircle cx='29' cy='30' r='2.2' fill='%233b3352'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+/* Layout: phone app — rounded header with mascot, scrolling view, pill tab bar; bottom sheets for details */
+:root{
+  --bg:#f6f3fb; --surface:#ffffff; --surface-2:#f1edf9; --fg:#3b3352; --muted:#8a81a3; --line:#e8e2f3;
+  --accent:#ff6f99; --accent-fg:#ffffff; --accent-soft:#ffe5ee; --sky:#5fb8e4; --sky-soft:#e2f3fc;
+  --c-festival:#ff6f91; --c-light:#9a78e8; --c-market:#33b487; --c-food:#ff9b42; --c-other:#4aa9db;
+  --sun:#ef5f7f; --sat:#4a90d9;
+  --sea:#dcf0fb; --land:#fffdf8; --land-other:#f2eef8; --coast:#cbbfe3; --pref-text:#a497c4;
+  --qr-bg:#ffffff;
+  --shadow:0 6px 20px rgba(98,74,150,.12); --shadow-up:0 -6px 24px rgba(98,74,150,.10);
+  --f-body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+  --f-num:"Fredoka","Zen Maru Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1c1928; --surface:#272338; --surface-2:#312c46; --fg:#f2edfb; --muted:#a89fc2; --line:#3a3452;
+  --accent:#ff8db0; --accent-fg:#2a1020; --accent-soft:#4a2b3e; --sky:#7cc8ee; --sky-soft:#22384a;
+  --c-festival:#ff8ea8; --c-light:#b79cf2; --c-market:#5fd0a6; --c-food:#ffb46e; --c-other:#78c3ea;
+  --sun:#ff8ea8; --sat:#82b6ee;
+  --sea:#17243a; --land:#2b2741; --land-other:#221e33; --coast:#4d4469; --pref-text:#8f84b0;
+  --shadow:0 6px 20px rgba(0,0,0,.35); --shadow-up:0 -6px 24px rgba(0,0,0,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c1928; --surface:#272338; --surface-2:#312c46; --fg:#f2edfb; --muted:#a89fc2; --line:#3a3452;
+  --accent:#ff8db0; --accent-fg:#2a1020; --accent-soft:#4a2b3e; --sky:#7cc8ee; --sky-soft:#22384a;
+  --c-festival:#ff8ea8; --c-light:#b79cf2; --c-market:#5fd0a6; --c-food:#ffb46e; --c-other:#78c3ea;
+  --sun:#ff8ea8; --sat:#82b6ee;
+  --sea:#17243a; --land:#2b2741; --land-other:#221e33; --coast:#4d4469; --pref-text:#8f84b0;
+  --shadow:0 6px 20px rgba(0,0,0,.35); --shadow-up:0 -6px 24px rgba(0,0,0,.3); color-scheme:dark}
+
+html{height:100%;box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-weight:500;font-size:15px;line-height:1.6;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:10px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+
+.app{display:flex;flex-direction:column;height:100%}
+header{flex:none;background:var(--surface);border-radius:0 0 26px 26px;box-shadow:var(--shadow);position:relative;z-index:5}
+.hd{display:flex;align-items:center;gap:10px;padding-block:10px 4px}
+.mascot{flex:none;width:46px;height:46px}
+.m-roof{fill:var(--accent);stroke:var(--accent)} .m-snow{stroke:var(--surface)} .m-wall{fill:var(--surface-2)}
+.m-ink{fill:var(--fg)} .m-smile{stroke:var(--fg)} .m-cheek{fill:var(--accent);opacity:.45}
+.state svg .m-wall{fill:var(--surface)}
+.brand{flex:1;min-width:0}
+.brand h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.04em;line-height:1.25}
+.brand h1 span{color:var(--accent)}
+.brand p{margin:0;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--fg);flex:none}
+.icon-btn svg{width:20px;height:20px}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-block:6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips:last-child{padding-bottom:12px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:13px;padding:6px 13px;border-radius:999px;background:var(--surface-2);color:var(--fg);white-space:nowrap;border:1.5px solid transparent}
+.chip svg{width:15px;height:15px;color:var(--cat,var(--accent))}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--fg);font-weight:700}
+.chip.cat-chip[aria-pressed="true"]{background:color-mix(in srgb,var(--cat) 16%,var(--surface));border-color:var(--cat)}
+
+main{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.view.pad{padding-block:16px 28px}
+
+nav.tabs{flex:none;padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px))}
+.tabbar{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-radius:24px;box-shadow:var(--shadow-up);padding:5px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0 5px;font-size:11px;color:var(--muted);border-radius:19px}
+.tab svg{width:23px;height:23px}
+.tab[aria-current="page"]{color:var(--accent);background:var(--accent-soft);font-weight:700}
+
+.cat-festival{--cat:var(--c-festival)} .cat-light{--cat:var(--c-light)} .cat-market{--cat:var(--c-market)} .cat-food{--cat:var(--c-food)} .cat-other{--cat:var(--c-other)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cat)}
+.cat{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;padding:1px 8px 1px 6px;border-radius:999px;color:var(--cat);background:color-mix(in srgb,var(--cat) 14%,transparent);white-space:nowrap}
+.cat svg{width:13px;height:13px}
+.badge{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--sky-soft);color:var(--sky);white-space:nowrap}
+
+/* Loading / empty */
+.state{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:var(--muted);padding:48px 16px;font-size:14px}
+.state svg{width:84px;height:84px}
+.empty-note{background:var(--surface);border:2px dashed var(--line);border-radius:18px;padding:18px;text-align:center;color:var(--muted);font-size:13px}
+
+/* Calendar */
+.mnav{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.mnav h2{margin:0;flex:1;font-size:22px;font-weight:700}
+.mnav h2 .num{font-size:26px;font-weight:600;color:var(--accent)}
+.mbtn{height:36px;min-width:36px;padding:0 12px;border-radius:999px;background:var(--surface);box-shadow:var(--shadow);font-size:13px}
+.calcard{background:var(--surface);border-radius:24px;box-shadow:var(--shadow);padding:12px 10px 10px}
+.wk,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.wk span{text-align:center;font-size:11px;color:var(--muted);padding-bottom:4px}
+.wk span:first-child{color:var(--sun)} .wk span:last-child{color:var(--sat)}
+.cd{aspect-ratio:1/1.05;max-width:100%;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.cd-n{font-family:var(--f-num);font-size:16px;font-weight:500;line-height:1;width:30px;height:30px;display:grid;place-items:center;border-radius:50%}
+.cd.sun .cd-n{color:var(--sun)} .cd.sat .cd-n{color:var(--sat)}
+.cd.past .cd-n{opacity:.45}
+.cd-dots{display:flex;gap:2px;height:6px}
+.cd-dots .dot{width:6px;height:6px}
+.cd.today .cd-n{box-shadow:inset 0 0 0 2px var(--accent)}
+.cd.sel .cd-n{background:var(--accent);color:var(--accent-fg)!important;opacity:1}
+.cd.empty{pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;padding-inline:4px;font-size:11px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.dayhead{display:flex;align-items:baseline;justify-content:space-between;margin:20px 2px 10px}
+.dayhead h3{margin:0;font-size:16px}
+.dayhead span{font-size:12px;color:var(--muted)}
+details.longs{margin-top:10px;background:var(--surface);border-radius:18px;box-shadow:var(--shadow)}
+details.longs summary{cursor:pointer;padding:12px 14px;font-size:13.5px;list-style:none;display:flex;align-items:center;gap:8px}
+details.longs summary::-webkit-details-marker{display:none}
+details.longs summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+details.longs[open] summary::after{transform:rotate(-135deg)}
+details.longs .evs{padding:0 10px 10px}
+
+/* Event cards */
+.evs{display:flex;flex-direction:column;gap:10px}
+.ev{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--surface);border-radius:20px;padding:10px 12px 10px 10px;box-shadow:var(--shadow);position:relative}
+.ev:active{transform:scale(.985)}
+.stamp{flex:none;width:52px;height:56px;border-radius:16px;background:color-mix(in srgb,var(--cat) 15%,var(--surface));color:var(--cat);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.stamp .m{font-size:10.5px;font-weight:700}
+.stamp .d{font-family:var(--f-num);font-size:23px;font-weight:600;margin:1px 0}
+.stamp .w{font-size:10.5px;font-weight:700}
+.ev-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ev-meta{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.ev-end{font-size:11px;color:var(--muted)}
+.ev-title{font-weight:700;font-size:14.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev-place{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev-fav{position:absolute;top:6px;right:9px;color:var(--c-food);width:15px;height:15px}
+
+/* List */
+.lctl{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.search{width:100%;height:44px;border-radius:999px;border:2px solid var(--line);background:var(--surface);padding:0 18px;font:inherit;color:var(--fg)}
+.search:focus{border-color:var(--accent);outline:0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--surface-2);border-radius:999px;padding:3px}
+.seg button{padding:5px 13px;border-radius:999px;font-size:12.5px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--accent);font-weight:700;box-shadow:0 1px 4px rgba(98,74,150,.18)}
+.sel-wrap{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+select{height:34px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:13px;padding:0 10px}
+.ghead{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin:22px 2px 10px}
+.ghead:first-child{margin-top:4px}
+.ghead i{flex:1;height:2px;border-radius:2px;background:var(--line)}
+.ghead small{color:var(--muted);font-weight:500}
+.more{display:block;margin:14px auto 0;padding:10px 22px;border-radius:999px;background:var(--surface);box-shadow:var(--shadow);font-size:13.5px;color:var(--accent);font-weight:700}
+
+/* Map */
+#mapwrap{position:absolute;inset:0}
+#map{position:absolute;inset:0;background:var(--sea)}
+.map-top{position:absolute;top:10px;left:max(10px,env(safe-area-inset-left,0px));right:60px;z-index:1000;display:flex;gap:6px;flex-wrap:wrap}
+.map-top .chip{box-shadow:var(--shadow);background:var(--surface)}
+.map-top .chip[aria-pressed="true"]{background:var(--accent-soft)}
+.map-info{position:absolute;left:max(10px,env(safe-area-inset-left,0px));bottom:10px;z-index:1000;background:var(--surface);border-radius:16px;padding:8px 12px;font-size:11.5px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:3px;max-width:calc(100% - 20px)}
+.map-info .k{display:inline-flex;align-items:center;gap:6px}
+.k-st{width:11px;height:11px;border-radius:50%;background:var(--surface);border:2.5px solid var(--sky)}
+.k-ev{width:11px;height:11px;border-radius:50%;background:var(--accent)}
+
+/* Leaflet essentials (inlined) */
+.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-layer{position:absolute;left:0;top:0}
+.leaflet-container{overflow:hidden;touch-action:none;-webkit-tap-highlight-color:transparent;font-family:var(--f-body);outline:0}
+.leaflet-container img.leaflet-tile{max-width:none!important;max-height:none!important;width:256px;height:256px}
+.leaflet-tile{visibility:hidden;user-select:none}
+.leaflet-tile-loaded{visibility:inherit}
+.leaflet-tile-container{pointer-events:none}
+.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-marker-pane{z-index:600}
+.leaflet-map-pane svg{z-index:200}
+.leaflet-pane>svg path{pointer-events:none}
+.leaflet-pane>svg path.leaflet-interactive{pointer-events:auto;cursor:pointer}
+.leaflet-zoom-animated{transform-origin:0 0}
+.leaflet-zoom-anim .leaflet-zoom-animated{transition:transform .25s cubic-bezier(0,0,.25,1)}
+.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}
+.leaflet-control{position:relative;z-index:800;pointer-events:auto;float:left;clear:both}
+.leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}
+.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}
+.leaflet-right .leaflet-control{float:right;margin-right:max(10px,env(safe-area-inset-right,0px))}
+.leaflet-top .leaflet-control{margin-top:10px}
+.leaflet-bar{border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.leaflet-bar a{display:block;width:40px;height:40px;line-height:38px;text-align:center;text-decoration:none;background:var(--surface);color:var(--accent);font-size:22px;font-weight:700}
+.leaflet-bar a+a{border-top:1.5px solid var(--line)}
+.leaflet-bar a.leaflet-disabled{color:var(--muted);opacity:.5}
+.leaflet-control-attribution{font-size:10px;background:color-mix(in srgb,var(--surface) 80%,transparent);color:var(--muted);padding:0 6px;border-radius:6px 0 0 0;margin:0!important}
+.leaflet-control-attribution a{color:var(--muted)}
+.land{fill:var(--land);fill-opacity:1;stroke:var(--coast);stroke-width:1.2;stroke-linejoin:round}
+.land.other{fill:var(--land-other)}
+.tiles-on .land{fill-opacity:0;stroke-opacity:.6}
+.st{fill:var(--surface);fill-opacity:1;stroke:var(--sky);stroke-width:2.5}
+.st.fav{stroke:var(--c-food);stroke-width:3.5}
+.evm{fill:var(--cat);fill-opacity:.92;stroke:var(--surface);stroke-width:2}
+.pref-label{color:var(--pref-text);font-size:12px;font-weight:700;letter-spacing:.2em;text-align:center;white-space:nowrap;pointer-events:none}
+
+/* Fav */
+.sec-h{font-size:15px;margin:0 2px 10px;display:flex;align-items:center;gap:6px}
+.sec-h svg{width:18px;height:18px;color:var(--c-food)}
+.sec+.sec{margin-top:26px}
+.stc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border-radius:20px;padding:10px 12px;box-shadow:var(--shadow)}
+.stc-ic{flex:none;width:44px;height:44px;border-radius:14px;background:var(--sky-soft);color:var(--sky);display:grid;place-items:center}
+.stc-ic svg{width:26px;height:26px}
+.stc-b{flex:1;min-width:0}
+.stc-n{font-weight:700}
+.stc-s{font-size:12px;color:var(--muted)}
+
+.fab{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:14px;z-index:1100;width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;box-shadow:var(--shadow)}
+.fab svg{width:28px;height:28px}
+.view.pad{padding-bottom:88px}
+.badge.fam{background:var(--accent-soft);color:var(--accent)}
+.form{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.form label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);flex:1;min-width:0}
+.form input,.form select,.form textarea{width:100%;min-height:44px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:16px;padding:8px 12px}
+.form textarea{min-height:76px;resize:vertical}
+.form .two{display:flex;gap:10px}
+.err{color:var(--sun);font-size:13px;margin:0}
+.memo{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin:0}
+
+/* Sheet */
+.backdrop{position:fixed;inset:0;background:rgba(40,25,60,.38);z-index:3000;opacity:0;transition:opacity .2s}
+.backdrop.on{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:3001;background:var(--bg);border-radius:28px 28px 0 0;max-height:86%;overflow-y:auto;box-shadow:var(--shadow-up);
+  padding-top:10px;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.9,.25,1.05);max-width:640px;margin:0 auto}
+.sheet.on{transform:none}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.sh-top{display:flex;align-items:flex-start;gap:8px}
+.sh-top>div{flex:1;min-width:0}
+.sh-top h2{margin:6px 0 0;font-size:19px;line-height:1.4;text-wrap:balance}
+.sh-sub{color:var(--muted);font-size:13px;margin:2px 0 0}
+.box{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:12px 14px;margin-top:14px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:0;font-size:14px}
+.facts dt{color:var(--muted);font-size:12px;padding-top:2px}
+.facts dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.act{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:4px 10px;border-radius:999px;background:var(--surface);box-shadow:var(--shadow);font-size:13px;font-weight:700;text-decoration:none;color:var(--fg);text-align:center}
+.act svg{width:17px;height:17px;flex:none}
+.act.primary{background:var(--accent);color:var(--accent-fg)}
+.act.wide{grid-column:1/-1}
+.act.on{color:var(--c-food)}
+.src{margin:14px 4px 0;font-size:11.5px;color:var(--muted)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11.5px;padding:3px 10px;border-radius:999px;background:var(--sky-soft);color:var(--fg)}
+.news{display:flex;flex-direction:column;gap:2px}
+.news a{display:flex;gap:10px;padding:8px 0;text-decoration:none;border-bottom:1.5px dashed var(--line);font-size:13.5px}
+.news a:last-child{border-bottom:0}
+.news .nd{flex:none;font-family:var(--f-num);color:var(--muted);font-size:12px;padding-top:1px}
+.news .closed{color:var(--sun);font-weight:700;font-size:11px;margin-right:4px}
+.qr{background:var(--qr-bg);padding:14px;border-radius:22px;width:max-content;margin:14px auto;box-shadow:var(--shadow)}
+.qr img,.qr canvas{display:block;width:180px;height:180px}
+.urlrow{display:flex;gap:8px}
+.urlrow input{flex:1;min-width:0;height:44px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--fg);padding:0 14px;font:inherit;font-size:12px}
+.line-btn{background:#06c755!important;color:#ffffff!important}
+.toggle{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1.5px dashed var(--line)}
+.toggle:last-of-type{border-bottom:0}
+.toggle span{flex:1;font-size:14px}
+.toggle small{display:block;color:var(--muted);font-size:12px}
+.sw{appearance:none;-webkit-appearance:none;width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;cursor:pointer;flex:none;transition:background .15s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
+.sw:checked{background:var(--accent)}
+.sw:checked::after{transform:translateX(20px)}
+.note{font-size:12.5px;color:var(--muted);background:var(--surface-2);border-radius:16px;padding:10px 14px;margin-top:14px}
+.srcs{list-style:none;padding:0;margin:0;display:flex;flex-direction:column}
+.srcs li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1.5px dashed var(--line);font-size:13.5px}
+.srcs li:last-child{border-bottom:0}
+.srcs a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.srcs .num{color:var(--accent);font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(8px);background:var(--fg);color:var(--bg);padding:9px 18px;border-radius:999px;font-size:13px;z-index:4000;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="app">
+  <header>
+    <div class="hd gut">
+      <svg class="mascot" viewBox="0 0 48 48" aria-hidden="true">
+        <path class="m-roof" d="M6 22 24 8l18 14" stroke-width="4" stroke-linejoin="round"/>
+        <path class="m-snow" d="M11 15.5c3.5-3.8 8-5.8 13-5.8s9.5 2 13 5.8" fill="none" stroke-width="3" stroke-linecap="round"/>
+        <rect class="m-wall" x="10" y="21" width="28" height="21" rx="6"/>
+        <circle class="m-ink" cx="19" cy="30" r="2.2"/><circle class="m-ink" cx="29" cy="30" r="2.2"/>
+        <path class="m-smile" d="M21 34.5q3 2.6 6 0" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+        <circle class="m-cheek" cx="15.5" cy="34" r="2"/><circle class="m-cheek" cx="32.5" cy="34" r="2"/>
+      </svg>
+      <div class="brand">
+        <h1>道の駅<span>だより</span></h1>
+        <p id="updated">北海道・東北のおでかけ帳</p>
+      </div>
+      <button class="icon-btn" type="button" data-act="notif" aria-label="通知設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
+      <button class="icon-btn" type="button" data-act="share" aria-label="家族に共有"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+      <button class="icon-btn" type="button" data-act="info" aria-label="情報元とこのアプリについて"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".8" fill="currentColor"/></svg></button>
+    </div>
+    <div id="filters">
+      <div class="chips gut" id="prefChips" role="group" aria-label="地域"></div>
+      <div class="chips gut" id="catChips" role="group" aria-label="ジャンル"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="view pad gut" id="v-calendar" hidden></section>
+    <section class="view pad gut" id="v-list" hidden>
+      <div class="lctl">
+        <input class="search" id="q" type="search" placeholder="イベント名・場所で検索" aria-label="検索">
+        <div class="row">
+          <div class="seg" role="group" aria-label="期間" id="periodSeg"></div>
+        </div>
+        <div class="row">
+          <div class="seg" role="group" aria-label="並び順">
+            <button type="button" data-act="sort" data-v="date" aria-pressed="true">日付順</button>
+            <button type="button" data-act="sort" data-v="near" aria-pressed="false">近い順</button>
+          </div>
+          <label class="sel-wrap" for="origin">出発地 <select id="origin"></select></label>
+        </div>
+      </div>
+      <div id="listBody"></div>
+    </section>
+    <section class="view" id="v-map" hidden>
+      <div id="mapwrap">
+        <div id="map" aria-label="道の駅とイベントのマップ"></div>
+        <div class="map-top" id="mapTop"></div>
+        <div class="map-info" id="mapInfo"></div>
+      </div>
+    </section>
+    <section class="view pad gut" id="v-fav" hidden></section>
+    <button class="fab" type="button" data-act="add" aria-label="イベントを登録する"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  </main>
+
+  <nav class="tabs" aria-label="表示切り替え"><div class="tabbar">
+    <button class="tab" type="button" data-act="tab" data-v="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>カレンダー</button>
+    <button class="tab" type="button" data-act="tab" data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.5" fill="currentColor"/><circle cx="4.5" cy="12" r="1.5" fill="currentColor"/><circle cx="4.5" cy="18" r="1.5" fill="currentColor"/></svg>リスト</button>
+    <button class="tab" type="button" data-act="tab" data-v="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>マップ</button>
+    <button class="tab" type="button" data-act="tab" data-v="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.9-8 10.6-8 10.6z"/></svg>お気に入り</button>
+  </div></nav>
+</div>
+
+<div class="backdrop" id="backdrop" hidden></div>
+<div class="sheet gut" id="sheet" role="dialog" aria-modal="true" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const SHARE_URL = '';   // 空なら、いま開いているページのURLを共有する
+
+// 家族共有の保存先（Firebase のプロジェクトID）。空のあいだは、この端末だけに保存する
+const FIREBASE_PROJECT = '';
+
+const ICON = {
+  festival:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M9 4h6M9 20h6"/><ellipse cx="12" cy="12" rx="6.5" ry="8" fill="currentColor" fill-opacity=".18"/><path d="M5.8 9h12.4M5.8 15h12.4"/></svg>',
+  light:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4L3.5 11l6.4-2.1z"/><circle cx="19" cy="19" r="1.6"/><circle cx="5" cy="4.5" r="1.2"/></svg>',
+  market:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9h16l-1.6 10.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8z" fill="currentColor" fill-opacity=".18"/><path d="M8.5 9 11 3.5M15.5 9 13 3.5"/></svg>',
+  food:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z" fill="currentColor" fill-opacity=".18"/><path d="M9 3c-1 1.3 1 2.2 0 3.6M14 3c-1 1.3 1 2.2 0 3.6"/></svg>',
+  other:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5" fill="currentColor" fill-opacity=".18"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.9-8 10.6-8 10.6z"/></svg>',
+  heartO:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.9-8 10.6-8 10.6z"/></svg>',
+  house:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><rect x="5.5" y="10" width="13" height="10" rx="3" fill="currentColor" fill-opacity=".18"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>',
+  car:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 16v-4l2-5h12l2 5v4z"/><circle cx="8" cy="16.5" r="1.8" fill="currentColor"/><circle cx="16" cy="16.5" r="1.8" fill="currentColor"/></svg>',
+};
+const close = '<button class="icon-btn" type="button" data-act="close" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
+const CATS = {festival:'祭り・花火', light:'イルミ・ライトアップ', market:'市・マルシェ', food:'グルメ', other:'体験・その他'};
+const PREFS = ['北海道','青森','岩手','宮城','秋田','山形','福島'];
+const PREF_LABELS=[['北海道',43.45,142.9],['青森',40.6,140.95],['岩手',39.6,141.3],['宮城',38.45,140.85],['秋田',39.65,140.35],['山形',38.45,140.05],['福島',37.4,140.15]];
+const ORIGINS = {here:['現在地'],sapporo:['札幌',43.062,141.354],hakodate:['函館',41.768,140.729],asahikawa:['旭川',43.771,142.365],kushiro:['釧路',42.985,144.381],aomori:['青森',40.822,140.747],morioka:['盛岡',39.702,141.154],sendai:['仙台',38.268,140.872],akita:['秋田',39.72,140.103],yamagata:['山形',38.24,140.364],fukushima:['福島',37.75,140.468]};
+const PERIODS = {all:'すべて', today:'今日', weekend:'今週末', two:'2週間'};
+
+/* ---- helpers ---- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d); };
+const addDays = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+const WD = '日月火水木金土';
+const fmtDate = s => { const d=parse(s); return `${d.getMonth()+1}月${d.getDate()}日(${WD[d.getDay()]})`; };
+const fmtRange = ev => {
+  if (ev.s===ev.e) return fmtDate(ev.s);
+  const a=parse(ev.s), b=parse(ev.e);
+  const same = a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth();
+  const yr = a.getFullYear()!==b.getFullYear() ? `${b.getFullYear()}年` : '';
+  return fmtDate(ev.s)+'〜'+(same ? `${b.getDate()}日(${WD[b.getDay()]})` : yr+fmtDate(ev.e));
+};
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem('dayori2:'+k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem('dayori2:'+k, JSON.stringify(v)); }catch(e){} }
+};
+const now = new Date();
+const TODAY = ymd(now);
+const byStart = (a,b) => a.s.localeCompare(b.s) || a.e.localeCompare(b.e) || a.t.localeCompare(b.t);
+const eventOn = (ev,ds) => ev.s <= ds && ds <= ev.e;
+function weekend(){
+  const d=now.getDay(); const sat = d===0 ? addDays(now,-1) : addDays(now,6-d);
+  return [d===0||d===6 ? TODAY : ymd(sat), ymd(addDays(sat,1))];
+}
+
+let BASE=[], EVENTS=[], STATIONS=[], NEWS=[], META={}, ST={}, OUTLINE=null;
+const S = {
+  tab:'calendar', pref:store.get('pref','all'), cat:'all', onlySt:false, onlyFam:false, origin:store.get('origin','sapporo'),
+  here:null, sort:'date', q:'', period:'all', mapPeriod:'two', showEv:true, showSt:true, limit:120,
+  ym:[now.getFullYear(), now.getMonth()], sel:TODAY,
+  favE:new Set(store.get('favE',[])), favS:new Set(store.get('favS',[])),
+  notif:store.get('notif',{newEv:true, eve:true, weekly:false}),
+};
+if (!ORIGINS[S.origin] || S.origin==='here') S.origin='sapporo';
+if (S.pref!=='all' && !PREFS.includes(S.pref)) S.pref='all';
+
+function originLL(){ if (S.origin==='here') return S.here; const o=ORIGINS[S.origin]; return [o[1],o[2]]; }
+function distKm(lat,lon){
+  const o=originLL(); if (!o || lat==null) return null;
+  const R=6371, r=x=>x*Math.PI/180, dLat=r(lat-o[0]), dLon=r(lon-o[1]);
+  const a=Math.sin(dLat/2)**2+Math.cos(r(o[0]))*Math.cos(r(lat))*Math.sin(dLon/2)**2;
+  return 2*R*Math.asin(Math.sqrt(a));
+}
+function distLabel(lat,lon){
+  const d=distKm(lat,lon); if (d==null) return '';
+  const name = S.origin==='here' ? '現在地' : ORIGINS[S.origin][0];
+  return `${name}から約${d<10 ? Math.max(1,Math.round(d)) : Math.round(d/5)*5}km`;
+}
+function placeOf(ev){
+  const st=ev.st && ST[ev.st];
+  if (st) return `道の駅 ${st.name}`;
+  return ev.venue || ev.area || ev.addr || PREFS.find(p=>p===ev.pref) || '';
+}
+function matches(ev, useQ){
+  if (S.pref!=='all' && ev.pref!==S.pref) return false;
+  if (S.cat!=='all' && ev.cat!==S.cat) return false;
+  if (S.onlySt && !ev.st) return false;
+  if (S.onlyFam && !ev.mine) return false;
+  if (useQ && S.q){ const q=S.q.toLowerCase(); if (!(ev.t+' '+(ev.venue||'')+' '+(ev.addr||'')+' '+(ev.area||'')+' '+placeOf(ev)).toLowerCase().includes(q)) return false; }
+  return true;
+}
+function inPeriod(ev, p){
+  if (p==='today') return eventOn(ev,TODAY);
+  if (p==='weekend'){ const [a,b]=weekend(); return ev.s<=b && ev.e>=a; }
+  if (p==='two') return ev.s<=ymd(addDays(now,14)) && ev.e>=TODAY;
+  return ev.e>=TODAY;
+}
+
+function evCard(ev){
+  const d=parse(ev.s); const ongoing = ev.s<TODAY;
+  const st=ev.st && ST[ev.st];
+  const dist=distLabel(ev.lat,ev.lon);
+  let end='';
+  if (ev.e!==ev.s){ const b=parse(ev.e); end=`<span class="ev-end">〜${b.getMonth()===d.getMonth()&&b.getFullYear()===d.getFullYear()?'':(b.getMonth()+1)+'/'}${b.getDate()}</span>`; }
+  const sd = ongoing ? parse(TODAY) : d;
+  return `<button class="ev cat-${ev.cat}" type="button" data-ev="${ev.id}">
+    <span class="stamp">${ongoing?'<span class="m">開催中</span>':`<span class="m">${d.getMonth()+1}月</span>`}<span class="d">${ongoing?'':d.getDate()}${ongoing?'<span style="font-size:15px">〜'+(parse(ev.e).getMonth()+1)+'/'+parse(ev.e).getDate()+'</span>':''}</span>${ongoing?'':`<span class="w">${WD[d.getDay()]}</span>`}</span>
+    <span class="ev-body">
+      <span class="ev-meta"><span class="cat">${ICON[ev.cat]}${CATS[ev.cat]}</span>${st?'<span class="badge">道の駅</span>':''}${ev.mine?'<span class="badge fam">家族</span>':''}${ongoing?'':end}</span>
+      <span class="ev-title">${esc(ev.t)}</span>
+      <span class="ev-place">${esc(ev.pref)}・${esc(placeOf(ev))}${dist?'　'+dist:''}</span>
+    </span>${S.favE.has(ev.id)?`<span class="ev-fav" aria-label="お気に入り">${ICON.heart}</span>`:''}</button>`;
+}
+
+/* ---- filters ---- */
+function renderChips(){
+  $('#prefChips').innerHTML = ['all',...PREFS].map(p => `<button class="chip" type="button" data-act="pref" data-v="${p}" aria-pressed="${S.pref===p}">${p==='all'?'ぜんぶの地域':p}</button>`).join('')
+    + `<button class="chip" type="button" data-act="onlySt" aria-pressed="${S.onlySt}">${ICON.house}道の駅のイベントだけ</button><button class="chip" type="button" data-act="onlyFam" aria-pressed="${S.onlyFam}">${ICON.heart}家族の登録だけ</button>`;
+  $('#catChips').innerHTML = `<button class="chip" type="button" data-act="cat" data-v="all" aria-pressed="${S.cat==='all'}">ぜんぶのジャンル</button>`
+    + Object.keys(CATS).map(c => `<button class="chip cat-chip cat-${c}" type="button" data-act="cat" data-v="${c}" aria-pressed="${S.cat===c}">${ICON[c]}${CATS[c]}</button>`).join('');
+  $('#periodSeg').innerHTML = Object.entries(PERIODS).map(([k,v]) => `<button type="button" data-act="period" data-v="${k}" aria-pressed="${S.period===k}">${v}</button>`).join('');
+}
+
+/* ---- calendar ---- */
+function renderCalendar(){
+  const [y,m]=S.ym, first=new Date(y,m,1), days=new Date(y,m+1,0).getDate(), off=first.getDay();
+  const evs=EVENTS.filter(ev => matches(ev,false));
+  const short=evs.filter(ev => !ev.long);
+  let cells='';
+  for (let i=0;i<off;i++) cells+='<span class="cd empty" aria-hidden="true"></span>';
+  for (let d=1; d<=days; d++){
+    const ds=`${y}-${pad(m+1)}-${pad(d)}`, on=short.filter(ev => eventOn(ev,ds)), w=(off+d-1)%7;
+    const cats=[...new Set(on.map(e => e.cat))].slice(0,4);
+    cells+=`<button type="button" class="cd${ds===TODAY?' today':''}${ds===S.sel?' sel':''}${ds<TODAY?' past':''}${w===0?' sun':w===6?' sat':''}" data-act="day" data-date="${ds}" aria-label="${m+1}月${d}日 イベント${on.length}件"><span class="cd-n">${d}</span><span class="cd-dots">${cats.map(c=>`<i class="dot cat-${c}"></i>`).join('')}</span></button>`;
+  }
+  const dayEv=short.filter(ev => eventOn(ev,S.sel)).sort(byStart);
+  const longEv=evs.filter(ev => ev.long && eventOn(ev,S.sel)).sort(byStart);
+  $('#v-calendar').innerHTML = `
+    <div class="mnav">
+      <h2><span class="num">${m+1}</span>月 <small style="font-size:13px;color:var(--muted)">${y}</small></h2>
+      <button class="mbtn" type="button" data-act="today">今日</button>
+      <button class="mbtn" type="button" data-act="prev" aria-label="前の月">‹</button>
+      <button class="mbtn" type="button" data-act="next" aria-label="次の月">›</button>
+    </div>
+    <div class="calcard">
+      <div class="wk">${[...WD].map(w=>`<span>${w}</span>`).join('')}</div>
+      <div class="grid">${cells}</div>
+      <div class="legend">${Object.keys(CATS).map(c=>`<span><i class="dot cat-${c}"></i>${CATS[c]}</span>`).join('')}</div>
+    </div>
+    <div class="dayhead"><h3>${fmtDate(S.sel)}${S.sel===TODAY?' ・ 今日':''}</h3><span>${dayEv.length}件</span></div>
+    <div class="evs">${dayEv.length ? dayEv.map(evCard).join('') : '<div class="empty-note">この日のイベントは見つかりませんでした。<br>色の点がついた日をタップしてみてください。</div>'}</div>
+    ${longEv.length ? `<details class="longs"><summary>${ICON.light.replace('<svg','<svg style="width:16px;height:16px;color:var(--c-light)"')}長い期間ひらかれているもの <b class="num">${longEv.length}</b>件</summary><div class="evs">${longEv.map(evCard).join('')}</div></details>` : ''}`;
+}
+
+/* ---- list ---- */
+function renderList(){
+  let evs=EVENTS.filter(ev => matches(ev,true) && inPeriod(ev,S.period));
+  let html='';
+  if (S.sort==='near'){
+    if (!originLL()){ $('#listBody').innerHTML='<div class="empty-note">現在地がわかりません。出発地を選んでください。</div>'; return; }
+    evs=evs.filter(e=>e.lat!=null).sort((a,b) => distKm(a.lat,a.lon)-distKm(b.lat,b.lon) || byStart(a,b));
+    html = `<div class="ghead">${S.origin==='here'?'現在地':ORIGINS[S.origin][0]}から近い順 <small>${evs.length}件</small><i></i></div><div class="evs">${evs.slice(0,S.limit).map(evCard).join('')}</div>`;
+  } else {
+    const short=evs.filter(e=>!e.long).sort(byStart), long=evs.filter(e=>e.long).sort((a,b)=>a.e.localeCompare(b.e));
+    const groups=new Map(); let n=0;
+    for (const ev of short){
+      if (n>=S.limit) break; n++;
+      const d=parse(ev.s);
+      const key = ev.s<=TODAY ? '開催中・今日から' : `${d.getFullYear()!==now.getFullYear()?d.getFullYear()+'年':''}${d.getMonth()+1}月`;
+      if (!groups.has(key)) groups.set(key,[]);
+      groups.get(key).push(ev);
+    }
+    for (const [k,list] of groups) html+=`<div class="ghead">${k} <small>${list.length}件</small><i></i></div><div class="evs">${list.map(evCard).join('')}</div>`;
+    if (short.length>S.limit) html+=`<button class="more" type="button" data-act="more">もっと見る（あと${short.length-S.limit}件）</button>`;
+    if (long.length && n<S.limit+1) html+=`<div class="ghead">長い期間ひらかれているもの <small>${long.length}件</small><i></i></div><div class="evs">${long.slice(0,60).map(evCard).join('')}</div>`;
+    evs=short.concat(long);
+  }
+  $('#listBody').innerHTML = evs.length ? html : '<div class="empty-note">条件に合うイベントが見つかりませんでした。<br>地域・ジャンル・期間を変えてみてください。</div>';
+  document.querySelectorAll('[data-act="sort"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v===S.sort));
+}
+
+/* ---- map ---- */
+let map=null, evLayer=null, stLayer=null;
+function initMap(){
+  if (map || typeof L==='undefined') return;
+  map = L.map('map',{zoomControl:false, attributionControl:false, minZoom:5, maxZoom:15, zoomSnap:.5, maxBounds:[[34.5,136],[47.5,149]], preferCanvas:false});
+  L.control.zoom({position:'topright', zoomInTitle:'拡大', zoomOutTitle:'縮小'}).addTo(map);
+  if (OUTLINE) OUTLINE.forEach(o => o.rings.forEach(r => L.polygon(r,{className:'land'+(o.pref?'':' other'), interactive:false}).addTo(map)));
+  PREF_LABELS.forEach(([n,la,lo]) => L.marker([la,lo],{interactive:false, keyboard:false, icon:L.divIcon({className:'pref-label', html:n, iconSize:[70,18], iconAnchor:[35,9]})}).addTo(map));
+  stLayer = L.layerGroup().addTo(map);
+  evLayer = L.layerGroup().addTo(map);
+  map.fitBounds([[37.0,139.4],[45.5,145.8]]);
+  // 詳しい地図（OpenStreetMap）が読み込める環境ならそちらを使う
+  const probe=new Image();
+  probe.onload=()=>{ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18, attribution:'<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>'}).addTo(map); L.control.attribution({prefix:false}).addTo(map); $('#map').classList.add('tiles-on'); };
+  probe.src='https://a.tile.openstreetmap.org/5/28/12.png';
+}
+function renderMap(){
+  initMap();
+  if (!map){ $('#mapInfo').textContent='地図を読み込めませんでした'; return; }
+  map.invalidateSize();
+  $('#mapTop').innerHTML = Object.entries({today:'今日',weekend:'今週末',two:'2週間',all:'すべて'}).map(([k,v])=>`<button class="chip" type="button" data-act="mapPeriod" data-v="${k}" aria-pressed="${S.mapPeriod===k}">${v}</button>`).join('')
+    + `<button class="chip" type="button" data-act="showSt" aria-pressed="${S.showSt}">${ICON.house}道の駅</button>`;
+  stLayer.clearLayers(); evLayer.clearLayers();
+  const sts=STATIONS.filter(st => S.pref==='all' || st.pref===S.pref);
+  if (S.showSt) sts.forEach(st => {
+    const mk=L.circleMarker([st.lat,st.lon],{radius:S.favS.has(st.id)?7:5.5, className:'st'+(S.favS.has(st.id)?' fav':'')});
+    mk.on('click', () => openStation(st.id)); stLayer.addLayer(mk);
+  });
+  const evs=EVENTS.filter(ev => matches(ev,false) && inPeriod(ev,S.mapPeriod) && ev.lat!=null);
+  evs.forEach(ev => {
+    const mk=L.circleMarker([ev.lat,ev.lon],{radius:7.5, className:'evm cat-'+ev.cat});
+    mk.on('click', () => openEvent(ev.id)); evLayer.addLayer(mk);
+  });
+  $('#mapInfo').innerHTML = `<span class="k"><i class="k-ev"></i>イベント ${evs.length}件（色はジャンル）</span>${S.showSt?`<span class="k"><i class="k-st"></i>道の駅 ${sts.length}か所</span>`:''}`;
+}
+function focusOn(lat,lon,fn){
+  setTab('map');
+  setTimeout(() => { if (map) map.setView([lat,lon], 11); fn && fn(); }, 80);
+}
+
+/* ---- favorites ---- */
+function renderFav(){
+  const evs=EVENTS.filter(ev => S.favE.has(ev.id) && ev.e>=TODAY).sort(byStart);
+  const sts=STATIONS.filter(st => S.favS.has(st.id));
+  $('#v-fav').innerHTML = `
+    <div class="sec"><h2 class="sec-h">${ICON.heart}行きたいイベント</h2>
+      <div class="evs">${evs.length ? evs.map(evCard).join('') : '<div class="empty-note">イベントを開いて「行きたい！」を押すと、ここに集まります。</div>'}</div></div>
+    <div class="sec"><h2 class="sec-h">${ICON.heart}お気に入りの道の駅</h2>
+      <div class="evs">${sts.length ? sts.map(st => { const n=eventsAt(st).length; const nw=NEWS.filter(x=>x.st===st.id).length; return `<button class="stc" type="button" data-st="${st.id}"><span class="stc-ic">${ICON.house}</span><span class="stc-b"><span class="stc-n">道の駅 ${esc(st.name)}</span><br><span class="stc-s">${st.pref}${st.city?'・'+esc(st.city):''}　イベント${n}件${nw?`・お知らせ${nw}件`:''}</span></span></button>`; }).join('') : '<div class="empty-note">マップで道の駅をタップして「お気に入り」を押すと、ここに並びます。</div>'}</div></div>`;
+}
+
+/* ---- sheets ---- */
+let sheetCtx=null;
+function openSheet(html, ctx){
+  sheetCtx=ctx||null;
+  const sh=$('#sheet'), bd=$('#backdrop');
+  sh.innerHTML='<div class="grab"></div>'+html;
+  sh.hidden=false; bd.hidden=false;
+  requestAnimationFrame(() => { sh.classList.add('on'); bd.classList.add('on'); });
+}
+function closeSheet(){
+  const sh=$('#sheet'), bd=$('#backdrop');
+  sh.classList.remove('on'); bd.classList.remove('on'); sheetCtx=null;
+  setTimeout(() => { if (!sh.classList.contains('on')){ sh.hidden=true; bd.hidden=true; } }, 280);
+}
+function eventsAt(st){
+  return EVENTS.filter(ev => ev.e>=TODAY && (ev.st===st.id || (ev.lat!=null && Math.abs(ev.lat-st.lat)<0.004 && Math.abs(ev.lon-st.lon)<0.005))).sort(byStart);
+}
+function openEvent(id){
+  const ev=EVENTS.find(e => e.id===id); if (!ev) return;
+  const st=ev.st && ST[ev.st], fav=S.favE.has(id);
+  const where=placeOf(ev);
+  const gcal=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.t)}&dates=${ev.s.replace(/-/g,'')}/${ymd(addDays(parse(ev.e),1)).replace(/-/g,'')}&location=${encodeURIComponent(where)}&details=${encodeURIComponent(ev.url ? 'くわしくは '+ev.url : '')}`;
+  const q = ev.lat!=null ? `${ev.lat},${ev.lon}` : `${ev.pref} ${where}`;
+  const gmap=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+  const dist=distLabel(ev.lat,ev.lon);
+  openSheet(`
+    <div class="sh-top"><div><span class="cat cat-${ev.cat}">${ICON[ev.cat]}${CATS[ev.cat]}</span> ${st?'<span class="badge">道の駅</span>':''}${ev.mine?'<span class="badge fam">家族</span>':''}<h2>${esc(ev.t)}</h2></div>${close}</div>
+    <div class="box"><dl class="facts">
+      <dt>いつ</dt><dd>${fmtRange(ev)}${ev.time?'　'+esc(ev.time):''}${ev.dtext && ev.dtext.length<60 ? `<br><span class="sh-sub">${esc(ev.dtext)}</span>`:''}</dd>
+      <dt>どこ</dt><dd>${esc(where)}${ev.addr && ev.addr!==where?`<br><span class="sh-sub">${esc(ev.addr)}</span>`:''}<br><span class="sh-sub">${esc(ev.pref)}${dist?'・'+dist:''}</span></dd>
+    </dl></div>
+    ${ev.mine&&ev.memo?`<div class="box"><p class="memo">${esc(ev.memo)}</p></div>`:''}
+    ${ev.mine?`<div class="acts"><button class="act" type="button" data-act="edit" data-id="${id}">編集する</button><button class="act" type="button" data-act="del" data-id="${id}">削除する</button></div>`:''}
+    <div class="acts">
+      <button class="act ${fav?'on':''}" type="button" data-act="fav-ev" data-id="${id}">${fav?ICON.heart+'行きたい！':ICON.heartO+'行きたい'}</button>
+      <a class="act" href="${gcal}" target="_blank" rel="noopener">${ICON.cal}カレンダーに追加</a>
+      <a class="act primary wide" href="${ev.url ? esc(ev.url) : 'https://www.google.com/search?q='+encodeURIComponent(ev.t+' '+ev.pref)}" target="_blank" rel="noopener">${ICON.ext}${!ev.url ? 'Googleで調べる' : ev.url==='https://yamagatakanko.com/' ? '「やまがたへの旅」で探す' : '公式ページでくわしく見る'}</a>
+      ${ev.lat!=null?`<button class="act" type="button" data-act="map-ev" data-id="${id}">${ICON.pin}マップで見る</button>`:''}
+      <a class="act ${ev.lat!=null?'':'wide'}" href="${gmap}" target="_blank" rel="noopener">${ICON.car}道案内</a>
+      ${st?`<button class="act wide" type="button" data-st="${st.id}">${ICON.house}道の駅 ${esc(st.name)} を見る</button>`:''}
+    </div>
+    <p class="src">${ev.mine?`登録した人：${esc(ev.by||'（名前なし）')}${ev.pending?'（まだ共有されていません）':''}。`:`情報元：${esc(ev.src)}。`}日時や内容は変わることがあるので、お出かけ前に公式ページで確認してください。${ev.lat!=null && !st ? '地図の位置は住所から推定しています。':''}</p>`, {type:'ev', id});
+}
+function openStation(id){
+  const st=ST[id]; if (!st) return;
+  const fav=S.favS.has(id), up=eventsAt(st), news=NEWS.filter(n=>n.st===id).slice(0,6);
+  const near=EVENTS.filter(ev => ev.e>=TODAY && !up.includes(ev) && ev.lat!=null && Math.abs(ev.lat-st.lat)<0.1 && Math.abs(ev.lon-st.lon)<0.13 && !ev.long).sort(byStart).slice(0,5);
+  const gmap=`https://www.google.com/maps/search/?api=1&query=${st.lat},${st.lon}`;
+  const dist=distLabel(st.lat,st.lon);
+  openSheet(`
+    <div class="sh-top"><div><span class="badge">道の駅</span><h2>${esc(st.name)}</h2><p class="sh-sub">${st.pref}${st.city?'・'+esc(st.city):''}${dist?'　'+dist:''}</p></div>${close}</div>
+    ${st.f.length?`<div class="box"><div class="tags">${st.f.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>`:''}
+    <div class="acts">
+      <button class="act ${fav?'on':''}" type="button" data-act="fav-st" data-id="${id}">${fav?ICON.heart+'お気に入り':ICON.heartO+'お気に入り'}</button>
+      <a class="act primary" href="${gmap}" target="_blank" rel="noopener">${ICON.car}道案内</a>
+      ${st.url?`<a class="act wide" href="${esc(st.url)}" target="_blank" rel="noopener">${ICON.ext}道の駅のページ</a>`:''}
+    </div>
+    ${news.length?`<h3 class="sec-h" style="margin-top:20px">最近のお知らせ</h3><div class="box news">${news.map(n=>`<a href="${esc(n.url)}" target="_blank" rel="noopener"><span class="nd">${n.date.slice(5).replace('-','/')}</span><span>${n.kind==='closed'?'<span class="closed">営業・休館</span>':''}${esc(n.t)}</span></a>`).join('')}</div>`:''}
+    <h3 class="sec-h" style="margin-top:20px">この道の駅のイベント（${up.length}件）</h3>
+    <div class="evs">${up.length ? up.map(evCard).join('') : '<div class="empty-note">いまのところ見つかっていません。</div>'}</div>
+    ${near.length?`<h3 class="sec-h" style="margin-top:20px">近くのイベント</h3><div class="evs">${near.map(evCard).join('')}</div>`:''}
+    <p class="src">道の駅の位置：© OpenStreetMap contributors。営業時間などは公式ページで確認してください。</p>`, {type:'st', id});
+}
+function openShare(){
+  const base=location.href.split('#')[0];
+  const url=SHARE_URL || base, fam=FIREBASE_PROJECT && FAM, link=fam ? base+'#join-'+FAM : url;
+  const line=`https://line.me/R/share?text=${encodeURIComponent((fam?'家族のおでかけ帳への招待だよ ':'北海道・東北の道の駅とイベント情報だよ ')+link)}`;
+  openSheet(`
+    <div class="sh-top"><div><h2>${fam?'家族を招待':'アプリを共有'}</h2><p class="sh-sub">${fam?'このリンクを知っている人は、家族の登録を見たり変えたりできます。家族だけに送ってください。':'QRコードを読み取るか、リンクを送ってね。'}</p></div>${close}</div>
+    <div class="qr" id="qr"></div>
+    <div class="urlrow"><input id="shareUrl" type="text" readonly value="${esc(link)}" aria-label="共有リンク"><button class="act" type="button" data-act="copy" style="padding:0 18px">コピー</button></div>
+    <div class="acts"><a class="act wide line-btn" href="${esc(line)}" target="_blank" rel="noopener">LINEで送る</a></div>
+    <div class="form"><label for="myName">あなたの名前（登録したイベントに表示）<input id="myName" maxlength="20" value="${esc(NAME)}" placeholder="例：おかあさん"></label></div>
+    ${!FIREBASE_PROJECT ? '<p class="note">家族共有の保存先はまだ準備中です。登録したイベントは、この端末だけに保存されます。</p>'
+      : fam ? `<p class="note">家族共有：${SYNC}</p><div class="acts"><button class="act wide" type="button" data-act="leave">この端末を家族共有から外す</button></div>`
+      : '<div class="form"><label for="joinCode">招待リンクを持っている人は、ここに貼り付け<input id="joinCode" autocomplete="off"></label><button class="act primary" type="button" data-act="join">家族共有に参加</button></div>'}`);
+  const box=$('#qr');
+  if (typeof QRCode!=='undefined'){ try{ new QRCode(box,{text:link,width:180,height:180,colorDark:'#3b3352',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M}); }catch(e){ box.textContent='QRコードを作れませんでした'; } }
+  else box.textContent='QRコードを読み込めませんでした';
+}
+
+/* ---- 家族で登録するイベント ---- */
+const CODE_RE=/^[A-Za-z0-9]{24,64}$/;
+let NAME=store.get('name',''), FAM=store.get('fam',''), MINE=store.get('mine',[]), SYNC='確認中', syncing=false, again=false;
+if (!CODE_RE.test(FAM)) FAM='';
+if (!Array.isArray(MINE)) MINE=[];
+const isDay = s => /^\d{4}-\d\d-\d\d$/.test(s) && ymd(parse(s))===s;
+const text = (v,n) => typeof v==='string' ? v.slice(0,n) : '';
+const fin = v => typeof v==='number' && isFinite(v) ? v : null;
+function tidy(x){   // 端末や保存先から読んだ登録を確かめる（壊れたものは捨てる）
+  if (!x || !/^m[0-9a-f]{16}$/.test(x.id) || !isDay(x.s) || !isDay(x.e) || x.e<x.s || !text(x.t,80) || !PREFS.includes(x.pref)) return null;
+  return {id:x.id, t:text(x.t,80), s:x.s, e:x.e, time:text(x.time,40), pref:x.pref, st:text(x.st,30)||null, venue:text(x.venue,80),
+    url:/^https?:\/\//i.test(x.url||'')?text(x.url,400):'', memo:text(x.memo,500), cat:CATS[x.cat]?x.cat:'other', by:text(x.by,20), lat:fin(x.lat), lon:fin(x.lon), pending:x.pending==='put'||x.pending==='del'?x.pending:''};
+}
+MINE=MINE.map(tidy).filter(Boolean);
+function rebuild(){
+  EVENTS=BASE.concat(MINE.filter(x=>x.pending!=='del').map(x => ({...x, st:ST[x.st]?x.st:null, mine:true, src:'家族の登録', addr:'', area:'', dtext:'', long:(parse(x.e)-parse(x.s))/864e5>45})));
+}
+function saveMine(){ store.set('mine',MINE); rebuild(); render(); }
+const codeFrom = s => { const m=String(s).trim().match(/(?:#join-)?([A-Za-z0-9]{24,64})$/); return m && CODE_RE.test(m[1]) ? m[1] : ''; };
+function join(c){
+  if (FAM && FAM!==c){ toast('いまの家族共有から外れてから参加してください'); return; }
+  FAM=c; store.set('fam',c); MINE.forEach(x=>{ if(!x.pending) x.pending='put'; }); saveMine(); toast('家族共有に参加しました'); sync();
+}
+function joinFromHash(){
+  const m=location.hash.match(/^#join-([A-Za-z0-9]{24,64})$/);
+  if (!m) return false;
+  try{ history.replaceState(null,'','#calendar'); }catch(e){}
+  if (!FIREBASE_PROJECT){ toast('家族共有はまだ準備中です'); return true; }
+  join(m[1]); setTimeout(openShare,300);
+  return true;
+}
+const famUrl = p => `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT}/databases/(default)/documents/families/${FAM}/events${p}`;
+async function call(p,opt){ const r=await fetch(famUrl(p),opt); if (!r.ok && !(r.status===404 && opt && opt.method==='DELETE')) throw new Error(r.status); return r; }
+async function sync(){
+  if (!FIREBASE_PROJECT || !FAM) return;
+  if (syncing){ again=true; return; }
+  syncing=true; const fam=FAM;
+  try{
+    for (const x of MINE.filter(x=>x.pending)){
+      const was=x.pending, {pending,...data}=x;
+      if (was==='del') await call('/'+x.id,{method:'DELETE'});
+      else await call('/'+x.id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{data:{stringValue:JSON.stringify(data)}}})});
+      if (was==='del') MINE=MINE.filter(y=>y!==x); else if (x.pending===was) x.pending='';
+      store.set('mine',MINE);
+    }
+    const got=[]; let token='';
+    do{
+      const j=await (await call('?pageSize=300'+(token?'&pageToken='+encodeURIComponent(token):''))).json();
+      for (const d of j.documents||[]){ try{ const x=tidy(JSON.parse(d.fields.data.stringValue)); if (x && d.name.endsWith('/'+x.id)){ x.pending=''; got.push(x); } }catch(e){} }
+      token=j.nextPageToken||'';
+    }while(token);
+    if (fam===FAM){
+      const wait=MINE.filter(x=>x.pending), ids=new Set(wait.map(x=>x.id));
+      const next=got.filter(x=>!ids.has(x.id)).concat(wait).sort((a,b)=>a.id<b.id?-1:1);
+      const changed=JSON.stringify(next)!==JSON.stringify(MINE);
+      MINE=next; SYNC='つながっています';
+      if (changed) saveMine(); else { store.set('mine',MINE); rebuild(); }
+    }
+  }catch(e){ SYNC=e.message==='403'?'招待リンクが正しくないようです':'いまはつながりません（あとで自動的にやり直します）'; }
+  syncing=false;
+  if (again){ again=false; sync(); }
+}
+setInterval(()=>{ if (!document.hidden) sync(); },60000);
+document.addEventListener('visibilitychange',()=>{ if (!document.hidden) sync(); });
+window.addEventListener('online',sync);
+
+function openForm(id){
+  const x=MINE.find(m=>m.id===id) || {s:S.sel>=TODAY?S.sel:TODAY, e:'', pref:S.pref!=='all'?S.pref:'北海道', cat:S.cat!=='all'?S.cat:'other'};
+  const opt=(v,l,c)=>`<option value="${esc(v)}" ${v===c?'selected':''}>${esc(l)}</option>`;
+  openSheet(`
+    <div class="sh-top"><div><h2>${id?'イベントを編集':'イベントを登録'}</h2><p class="sh-sub">${FIREBASE_PROJECT&&FAM?'登録すると家族みんなの画面に出ます。':'いまはこの端末だけに保存されます。'}</p></div>${close}</div>
+    <form class="form" id="evForm" data-id="${esc(id||'')}" novalidate>
+      <label for="f-t">イベント名<input id="f-t" maxlength="80" value="${esc(x.t)}"></label>
+      <div class="two"><label for="f-s">はじまりの日<input id="f-s" type="date" value="${esc(x.s)}"></label><label for="f-e">おわりの日（1日なら空欄）<input id="f-e" type="date" value="${x.e&&x.e!==x.s?esc(x.e):''}"></label></div>
+      <div class="two"><label for="f-time">時間<input id="f-time" maxlength="40" placeholder="10:00〜15:00" value="${esc(x.time)}"></label><label for="f-cat">ジャンル<select id="f-cat">${Object.entries(CATS).map(([k,v])=>opt(k,v,x.cat)).join('')}</select></label></div>
+      <div class="two"><label for="f-pref">地域<select id="f-pref">${PREFS.map(p=>opt(p,p,x.pref)).join('')}</select></label><label for="f-st">道の駅<select id="f-st"></select></label></div>
+      <label for="f-venue">場所・住所（道の駅以外のとき）<input id="f-venue" maxlength="80" value="${esc(x.venue)}"></label>
+      <label for="f-url">参考リンク<input id="f-url" type="url" maxlength="400" placeholder="https://" value="${esc(x.url)}"></label>
+      <label for="f-memo">メモ<textarea id="f-memo" maxlength="500">${esc(x.memo)}</textarea></label>
+      <label for="f-by">登録する人の名前<input id="f-by" maxlength="20" value="${esc(id?x.by:NAME)}"></label>
+      <p class="err" id="f-err" role="alert"></p>
+      <button class="act primary" type="submit">${id?'保存する':'登録する'}</button>
+      <p class="src">場所を入れると、地図に出すためにその文字を国土地理院の住所検索に送ります。</p>
+    </form>`);
+  const fill=()=>{ $('#f-st').innerHTML=opt('','なし',x.st||'')+STATIONS.filter(s=>s.pref===$('#f-pref').value).sort((a,b)=>a.name.localeCompare(b.name,'ja')).map(s=>opt(s.id,s.name,x.st)).join(''); };
+  fill(); $('#f-pref').addEventListener('change',fill);
+}
+async function findPlace(q){
+  try{
+    const r=await fetch('https://msearch.gsi.go.jp/address-search/AddressSearch?q='+encodeURIComponent(q),{signal:AbortSignal.timeout(6000)});
+    for (const a of (await r.json()).slice(0,5)){ const [lon,lat]=a.geometry.coordinates; if (!/^(北海道|..県)$/.test(a.properties.title) && lat>36.7&&lat<45.8&&lon>139&&lon<146.2) return [lat,lon]; }
+  }catch(e){}
+  return [null,null];
+}
+document.addEventListener('submit', async e => {
+  if (e.target.id!=='evForm') return;
+  e.preventDefault();
+  const form=e.target, btn=form.querySelector('[type=submit]'), v=k=>$('#f-'+k).value.trim(), err=m=>{ $('#f-err').textContent=m; };
+  if (btn.disabled) return;
+  if (!v('t')) return err('イベント名を入れてください。');
+  if (!isDay(v('s'))) return err('はじまりの日を選んでください。');
+  const end=v('e')||v('s');
+  if (!isDay(end) || end<v('s')) return err('おわりの日は、はじまりの日より後にしてください。');
+  if (v('url') && !/^https?:\/\//i.test(v('url'))) return err('リンクは https:// から入れてください。');
+  const id=form.dataset.id || 'm'+[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const x={id,t:v('t'),s:v('s'),e:end,time:v('time'),pref:v('pref'),st:v('st'),venue:v('venue'),url:v('url'),memo:v('memo'),cat:v('cat'),by:v('by'),lat:null,lon:null,pending:'put'};
+  btn.disabled=true; btn.textContent='保存しています…';
+  if (ST[x.st]){ x.lat=ST[x.st].lat; x.lon=ST[x.st].lon; }
+  else if (x.venue){ const full=x.pref==='北海道'?'北海道':x.pref+'県'; [x.lat,x.lon]=await findPlace(x.venue.startsWith(full)?x.venue:full+x.venue); }
+  NAME=x.by; store.set('name',NAME);
+  MINE=MINE.filter(m=>m.id!==id).concat(tidy(x));
+  S.sel=x.s; S.ym=[+x.s.slice(0,4),+x.s.slice(5,7)-1];
+  saveMine(); closeSheet(); toast(form.dataset.id?'保存しました':'登録しました'); sync();
+});
+function removeMine(id){
+  const x=MINE.find(m=>m.id===id); if (!x) return;
+  if (FIREBASE_PROJECT && FAM) x.pending='del'; else MINE=MINE.filter(m=>m!==x);
+  saveMine(); closeSheet(); toast('削除しました'); sync();
+}
+function openNotif(){
+  const n=S.notif;
+  const row=(k,t,s)=>`<label class="toggle" for="nt-${k}"><span>${t}<small>${s}</small></span><input class="sw" type="checkbox" id="nt-${k}" data-notif="${k}" ${n[k]?'checked':''}></label>`;
+  openSheet(`
+    <div class="sh-top"><div><h2>通知設定</h2></div>${close}</div>
+    <div class="box">
+    ${row('newEv','お気に入りの道の駅に新しいイベント','毎朝の更新で見つかったらお知らせ')}
+    ${row('eve','行きたいイベントの前日','前の日の夕方にお知らせ')}
+    ${row('weekly','今週末のまとめ','金曜の朝に、週末のイベントをまとめて')}
+    </div>
+    <p class="note">いまは設定を保存するだけです。LINEでお知らせが届く仕組みは、このあと作ります。</p>`);
+}
+function openInfo(){
+  const u=META.updated ? new Date(META.updated) : null;
+  openSheet(`
+    <div class="sh-top"><div><h2>情報元とこのアプリについて</h2>${u?`<p class="sh-sub">最終更新：${u.getMonth()+1}月${u.getDate()}日 ${pad(u.getHours())}:${pad(u.getMinutes())}</p>`:''}</div>${close}</div>
+    <h3 class="sec-h" style="margin-top:16px">イベント情報の取得元</h3>
+    <div class="box"><ul class="srcs">${(META.sources||[]).map(s=>`<li>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:`<span>${esc(s.name)}</span>`}<span class="num">${s.count}件</span></li>`).join('')}</ul></div>
+    ${(META.skipped||[]).length?`<p class="note">${META.skipped.map(s=>`${esc(s.name)}は、${esc(s.reason)}取得していません。`).join('<br>')}</p>`:''}
+    <h3 class="sec-h" style="margin-top:20px">集め方のルール</h3>
+    <div class="box" style="font-size:13.5px">各道県の公式観光サイトや道の駅の公式サイトから、1日1回だけ情報を集めています。サイトが自動取得を禁止していないか（robots.txt）を毎回確認し、アクセスの間隔もあけています。保存するのはイベント名・日にち・場所・元ページへのリンクだけで、説明文や写真はコピーしません。くわしい内容は元の公式ページで見てください。</div>
+    <p class="src">道の駅の位置・地図：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>（ODbL） ／ 位置の推定：国土地理院 地名・住所検索API</p>`);
+}
+
+/* ---- toast ---- */
+let toastT;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),1900); }
+
+/* ---- tabs / render ---- */
+const TABS=['calendar','list','map','fav'];
+function setTab(tab){
+  if (!TABS.includes(tab)) tab='calendar';
+  S.tab=tab;
+  TABS.forEach(t => { $('#v-'+t).hidden = t!==tab; });
+  document.querySelectorAll('.tab').forEach(b => { if (b.dataset.v===tab) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  $('#filters').hidden = tab==='fav';
+  if (location.hash.slice(1)!==tab){ try{ history.replaceState(null,'','#'+tab); }catch(e){} }
+  render();
+}
+function render(){
+  if (!EVENTS.length && !STATIONS.length) return;
+  renderChips();
+  if (S.tab==='calendar') renderCalendar();
+  else if (S.tab==='list') renderList();
+  else if (S.tab==='map') renderMap();
+  else renderFav();
+}
+function refreshSheet(){
+  if (!sheetCtx) return;
+  const sc=$('#sheet').scrollTop, ctx=sheetCtx;
+  if (ctx.type==='ev') openEvent(ctx.id); else if (ctx.type==='st') openStation(ctx.id);
+  $('#sheet').scrollTop=sc;
+}
+function toggleFav(set,key,id){
+  set.has(id)?set.delete(id):set.add(id); store.set(key,[...set]);
+  toast(set.has(id)?'お気に入りに入れました':'お気に入りから外しました'); render(); refreshSheet();
+}
+
+document.addEventListener('click', e => {
+  const a=e.target.closest('[data-act]');
+  if (a){
+    const v=a.dataset.v;
+    switch(a.dataset.act){
+      case 'tab': closeSheet(); setTab(v); return;
+      case 'pref': S.pref=v; store.set('pref',v); S.limit=120; render(); return;
+      case 'cat': S.cat=v; S.limit=120; render(); return;
+      case 'onlySt': S.onlySt=!S.onlySt; render(); return;
+      case 'period': S.period=v; S.limit=120; render(); return;
+      case 'mapPeriod': S.mapPeriod=v; renderMap(); return;
+      case 'showSt': S.showSt=!S.showSt; renderMap(); return;
+      case 'more': S.limit+=150; renderList(); return;
+      case 'day': S.sel=a.dataset.date; renderCalendar(); return;
+      case 'prev': S.ym = S.ym[1]===0 ? [S.ym[0]-1,11] : [S.ym[0],S.ym[1]-1]; renderCalendar(); return;
+      case 'next': S.ym = S.ym[1]===11 ? [S.ym[0]+1,0] : [S.ym[0],S.ym[1]+1]; renderCalendar(); return;
+      case 'today': S.ym=[now.getFullYear(),now.getMonth()]; S.sel=TODAY; renderCalendar(); return;
+      case 'sort': S.sort=v; renderList(); return;
+      case 'close': closeSheet(); return;
+      case 'share': openShare(); return;
+      case 'notif': openNotif(); return;
+      case 'info': openInfo(); return;
+      case 'add': openForm(); return;
+      case 'edit': openForm(a.dataset.id); return;
+      case 'del':
+        if (!a.dataset.sure){ a.dataset.sure='1'; a.textContent='本当に削除する'; a.style.color='var(--sun)'; return; }
+        removeMine(a.dataset.id); return;
+      case 'onlyFam': S.onlyFam=!S.onlyFam; render(); return;
+      case 'join': { const c=codeFrom($('#joinCode').value); if (!c){ toast('招待リンクを確認してください'); return; } join(c); openShare(); return; }
+      case 'leave':
+        if (!a.dataset.sure){ a.dataset.sure='1'; a.textContent='本当に抜ける'; return; }
+        if (MINE.some(x=>x.pending)){ toast('未共有の登録があるため抜けられません'); return; }
+        FAM=''; store.set('fam',''); MINE=[]; saveMine(); openShare(); return;
+      case 'fav-ev': toggleFav(S.favE,'favE',a.dataset.id); return;
+      case 'fav-st': toggleFav(S.favS,'favS',a.dataset.id); return;
+      case 'map-ev': { const ev=EVENTS.find(x=>x.id===a.dataset.id); closeSheet(); if (ev) focusOn(ev.lat,ev.lon); return; }
+      case 'copy': {
+        const inp=$('#shareUrl');
+        const fallback=()=>{ inp.focus(); inp.select(); toast('リンクを選びました。長押しでコピーできます'); };
+        try{ navigator.clipboard.writeText(inp.value).then(()=>toast('リンクをコピーしました'), fallback); }catch(err){ fallback(); }
+        return;
+      }
+    }
+  }
+  const ev=e.target.closest('[data-ev]'); if (ev){ openEvent(ev.dataset.ev); return; }
+  const st=e.target.closest('[data-st]'); if (st){ openStation(st.dataset.st); return; }
+});
+$('#backdrop').addEventListener('click', closeSheet);
+document.addEventListener('keydown', e => { if (e.key==='Escape' && !$('#sheet').hidden) closeSheet(); });
+document.addEventListener('change', e => {
+  const t=e.target;
+  if (t.dataset && t.dataset.notif){ S.notif[t.dataset.notif]=t.checked; store.set('notif',S.notif); toast('通知設定を保存しました'); }
+  if (t.id==='myName'){ NAME=t.value.trim(); store.set('name',NAME); toast('名前を保存しました'); }
+  if (t.id==='origin'){
+    if (t.value==='here'){
+      const fail=()=>{ toast('現在地を取得できませんでした'); t.value=S.origin; };
+      try{ navigator.geolocation.getCurrentPosition(p=>{ S.here=[p.coords.latitude,p.coords.longitude]; S.origin='here'; render(); }, fail, {timeout:8000}); }catch(err){ fail(); }
+      return;
+    }
+    S.origin=t.value; store.set('origin',t.value); render();
+  }
+});
+$('#q').addEventListener('input', e => { S.q=e.target.value.trim(); S.limit=120; renderList(); });
+$('#origin').innerHTML = Object.entries(ORIGINS).map(([k,v]) => `<option value="${k}" ${k===S.origin?'selected':''}>${v[0]}</option>`).join('');
+window.addEventListener('hashchange', () => { if (!joinFromHash()) setTab(location.hash.slice(1)); });
+window.addEventListener('resize', () => { if (map && S.tab==='map') map.invalidateSize(); });
+
+/* ---- load data ---- */
+const MASCOT_BIG = $('.mascot').outerHTML.replace('class="mascot"','');
+$('#v-calendar').hidden=false;
+$('#v-calendar').innerHTML=`<div class="state">${MASCOT_BIG}<span>イベント情報を読み込んでいます…</span></div>`;
+const getJSON = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
+Promise.all([getJSON('data/events.json'), getJSON('data/stations.json'), getJSON('data/news.json').catch(()=>[]), getJSON('data/meta.json').catch(()=>({}))])
+  .then(([ev, st, news, meta]) => {
+    BASE=ev; STATIONS=st; NEWS=news; META=meta;
+    ST=Object.fromEntries(STATIONS.map(s => [s.id, s]));
+    if (META.updated){ const u=new Date(META.updated); $('#updated').textContent=`北海道・東北のおでかけ帳 ・ ${u.getMonth()+1}/${u.getDate()} 更新 ・ ${EVENTS.length}件`; }
+    rebuild(); joinFromHash();
+    setTab(location.hash.slice(1) || 'calendar');
+    sync();
+  })
+  .catch(() => { $('#v-calendar').innerHTML=`<div class="state">${MASCOT_BIG}<span>データを読み込めませんでした。<br>電波のよいところで開きなおしてください。</span></div>`; });
+</script>

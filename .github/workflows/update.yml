@@ -1,0 +1,58 @@
+# 毎朝6時（日本時間）にイベント情報を集めて、GitHub Pages のサイトを更新します。
+name: daily-update
+
+on:
+  schedule:
+    - cron: "0 21 * * *"   # UTC 21:00 = 日本時間 6:00
+  workflow_dispatch: {}      # 手動でも実行できる
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: キャッシュを復元
+        uses: actions/cache@v4
+        with:
+          path: collector/cache
+          key: collector-cache-${{ github.run_id }}
+          restore-keys: collector-cache-
+      - name: 情報を集める
+        run: python collector/collect.py
+      - name: データをコミット
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add app/data
+          git diff --cached --quiet || git commit -m "データ更新 $(date -u +%Y-%m-%d)"
+          git push
+      - name: 公開用に整える
+        run: |
+          mkdir -p site && cp -r app/* site/
+          sed -i '1i <!doctype html><html lang="ja">' site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: collect
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
